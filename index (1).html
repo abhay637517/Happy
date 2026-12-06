@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Love — A Gift of Flowers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. THEME VARIABLES & BASE STYLES
+           ========================================================================== */
+        :root {
+            --bg-cream: #fdf8f7;
+            --bg-pastel-pink: #fce8ec;
+            --bg-soft-peach: #fff3ee;
+            --paper-cream: #fffdf9;
+            --accent-rose: #d94e67;
+            --accent-deep-red: #8e2438;
+            --text-dark: #4a2c32;
+            --text-muted: #9c6b75;
+            --shadow-soft: 0 12px 35px rgba(142, 36, 56, 0.08);
+            --shadow-polaroid: 0 10px 25px rgba(74, 44, 50, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-pastel-pink) 50%, var(--bg-soft-peach) 100%);
+            color: var(--text-dark);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Background Floating Petals Canvas */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Music Toggle Button */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(217, 78, 103, 0.25);
+            color: var(--accent-deep-red);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(142, 36, 56, 0.08);
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #music-control.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #music-control:hover {
+            transform: translateY(-2px);
+            background: #ffffff;
+            box-shadow: 0 6px 20px rgba(217, 78, 103, 0.18);
+        }
+
+        .music-bars {
+            display: flex;
+            align-items: flex-end;
+            height: 12px;
+            gap: 2px;
+        }
+
+        .music-bars span {
+            width: 2.5px;
+            background-color: var(--accent-rose);
+            border-radius: 2px;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+
+        .playing .music-bars span {
+            animation: equalizer 0.8s infinite ease-in-out alternate;
+        }
+        .playing .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+        .playing .music-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes equalizer {
+            0% { height: 3px; }
+            100% { height: 12px; }
+        }
+
+        /* ==========================================================================
+           2. OPENING SCREEN — HAND-DRAWN STYLE GIFT BOX
+           ========================================================================== */
+        #opening-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: radial-gradient(circle at center, #fffdfb 0%, #fceef1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #opening-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .gift-wrapper {
+            cursor: pointer;
+            position: relative;
+            animation: gentleFloat 3.2s ease-in-out infinite;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-wrapper:hover {
+            transform: scale(1.06);
+        }
+
+        .gift-wrapper.opening .gift-lid {
+            animation: openLid 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .gift-wrapper.opening .gift-base {
+            animation: squashBox 0.9s ease forwards;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes openLid {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            40% { transform: translateY(-35px) rotate(-12deg); opacity: 1; }
+            100% { transform: translateY(-90px) rotate(-25deg) scale(0.85); opacity: 0; }
+        }
+
+        @keyframes squashBox {
+            0% { transform: scale(1); opacity: 1; }
+            30% { transform: scale(1.06, 0.94); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        .gift-svg {
+            width: 175px;
+            height: 175px;
+            filter: drop-shadow(0 14px 22px rgba(217, 78, 103, 0.18));
+            overflow: visible;
+        }
+
+        .gift-lid {
+            transform-origin: 30px 75px;
+        }
+
+        .opening-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.4rem, 6vw, 3.4rem);
+            color: var(--accent-deep-red);
+            margin-top: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .opening-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ==========================================================================
+           3. 3D FLOWER TUNNEL OVERLAY
+           ========================================================================== */
+        #tunnel-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: radial-gradient(circle at center, #ffffff 0%, #fff0f3 65%, #fadadd 100%);
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        #tunnel-screen.active {
+            display: block;
+            opacity: 1;
+        }
+
+        #tunnel-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* ==========================================================================
+           4. MAIN EXPERIENCE CONTAINER
+           ========================================================================== */
+        #main-experience {
+            position: relative;
+            z-index: 10;
+            display: none;
+            opacity: 0;
+            transition: opacity 1.4s ease;
+        }
+
+        #main-experience.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Hero Love Message Screen */
+        .hero-section {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .cursive-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.2rem, 8vw, 5.2rem);
+            color: var(--accent-deep-red);
+            line-height: 1.15;
+            text-shadow: 0 4px 20px rgba(217, 78, 103, 0.12);
+            opacity: 0;
+            transform: translateY(25px);
+            animation: textReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.25rem, 3vw, 1.65rem);
+            color: var(--text-muted);
+            margin-top: 14px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: textReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+        }
+
+        .scroll-hint {
+            margin-top: 60px;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-rose);
+            opacity: 0;
+            animation: textReveal 1.4s ease 1.5s forwards, pulseDown 2s infinite 2.5s;
+        }
+
+        @keyframes textReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ==========================================================================
+           5. POLAROID MEMORIES GALLERY
+           ========================================================================== */
+        .gallery-section {
+            padding-top: 40px;
+            padding-bottom: 90px;
+        }
+
+        .section-label {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            color: var(--accent-deep-red);
+            margin-bottom: 45px;
+        }
+
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            padding: 10px 15px;
+        }
+
+        .polaroid-card {
+            background: #ffffff;
+            padding: 14px 14px 38px 14px;
+            border-radius: 4px;
+            box-shadow: var(--shadow-polaroid);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, opacity 0.8s ease;
+            opacity: 0;
+            transform: translateY(35px) rotate(var(--rot, -2deg));
+            position: relative;
+        }
+
+        .polaroid-card.revealed {
+            opacity: 1;
+            transform: translateY(0) rotate(var(--rot, -2deg));
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-10px) scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 20px 40px rgba(142, 36, 56, 0.18);
+            z-index: 15;
+        }
+
+        .polaroid-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 75px;
+            height: 22px;
+            background: rgba(252, 224, 230, 0.75);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .polaroid-img-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #f7ebed;
+        }
+
+        .polaroid-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .polaroid-card:hover .polaroid-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .polaroid-caption {
+            margin-top: 14px;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+        }
+
+        /* ==========================================================================
+           6. PERSONAL LOVE LETTER SECTION
+           ========================================================================== */
+        .letter-section {
+            padding: 60px 20px 100px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .letter-paper {
+            background: var(--paper-cream);
+            max-width: 720px;
+            width: 100%;
+            padding: clamp(32px, 6vw, 64px);
+            border-radius: 6px;
+            box-shadow: var(--shadow-soft), 0 0 0 1px rgba(217, 78, 103, 0.12);
+            position: relative;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 35px,
+                rgba(217, 78, 103, 0.07) 36px
+            );
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.1s ease, transform 1.1s ease;
+        }
+
+        .letter-paper.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-paper::after {
+            content: '❦';
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            font-size: 1.5rem;
+            color: rgba(217, 78, 103, 0.35);
+        }
+
+        .letter-body {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+            line-height: 36px;
+            color: #462b30;
+            white-space: pre-line;
+        }
+
+        /* ==========================================================================
+           7. FINAL EMOTIONAL SURPRISE SCREEN
+           ========================================================================== */
+        .final-section {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 120px;
+        }
+
+        .final-content {
+            opacity: 0;
+            transform: scale(0.95) translateY(25px);
+            transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .final-content.revealed {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .final-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.2rem, 8vw, 5.4rem);
+            color: var(--accent-deep-red);
+            margin-bottom: 12px;
+        }
+
+        .final-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.3rem, 3vw, 1.75rem);
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .beating-heart {
+            display: inline-block;
+            font-size: 2.6rem;
+            color: var(--accent-rose);
+            animation: heartBeat 1.6s infinite ease-in-out;
+            filter: drop-shadow(0 6px 14px rgba(217, 78, 103, 0.3));
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.22); }
+            30% { transform: scale(1.05); }
+            45% { transform: scale(1.28); }
+            70% { transform: scale(1); }
+        }
+
+        .replay-btn {
+            margin-top: 45px;
+            background: transparent;
+            border: 1px solid rgba(142, 36, 56, 0.3);
+            color: var(--accent-deep-red);
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .replay-btn:hover {
+            background: var(--accent-deep-red);
+            color: #fff;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 600px) {
+            .polaroid-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+            .polaroid-card {
+                padding: 10px 10px 28px 10px;
+            }
+            .polaroid-caption {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Subtle Floating Petals Layer -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Background Music Control -->
+    <button id="music-control" aria-label="Toggle Background Music">
+        <div class="music-bars">
+            <span></span><span></span><span></span>
+        </div>
+        <span id="music-label">Soft Melody</span>
+    </button>
+
+    <!-- ======================================================================
+         1. OPENING GIFT BOX SCREEN
+         ====================================================================== -->
+    <div id="opening-screen">
+        <div class="gift-wrapper" id="gift-box-btn" role="button" tabindex="0" aria-label="Open your gift">
+            <!-- Hand-drawn Sketchy Pink Gift Box SVG -->
+            <svg class="gift-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Box Base -->
+                <g class="gift-base">
+                    <path d="M42 88 L158 88 L152 172 C151 177 147 180 142 180 L58 180 C53 180 49 177 48 172 Z" fill="#ffd6e0" stroke="#c93b5b" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Sketch shading lines -->
+                    <path d="M52 100 L65 172 M62 96 L78 174 M148 102 L134 172" stroke="#f497b0" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Vertical Ribbon -->
+                    <rect x="88" y="88" width="24" height="92" fill="#e84a6f" stroke="#c93b5b" stroke-width="3"/>
+                </g>
+                <!-- Box Lid & Bow -->
+                <g class="gift-lid">
+                    <rect x="34" y="66" width="132" height="24" rx="5" fill="#ffb3c6" stroke="#c93b5b" stroke-width="3.5"/>
+                    <rect x="88" y="66" width="24" height="24" fill="#e84a6f" stroke="#c93b5b" stroke-width="3"/>
+                    <!-- Left Bow Loop -->
+                    <path d="M98 66 C75 30, 38 42, 54 64 C64 74, 88 68, 98 66 Z" fill="#ff7597" stroke="#c93b5b" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Right Bow Loop -->
+                    <path d="M102 66 C125 30, 162 42, 146 64 C136 74, 112 68, 102 66 Z" fill="#ff7597" stroke="#c93b5b" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Center Knot -->
+                    <circle cx="100" cy="65" r="9" fill="#e84a6f" stroke="#c93b5b" stroke-width="3.5"/>
+                </g>
+            </svg>
+        </div>
+        <h1 class="opening-title" id="ui-opening-title">For you, my love.</h1>
+        <p class="opening-subtitle" id="ui-opening-subtitle">A little surprise, just for you. (Tap to open)</p>
+    </div>
+
+    <!-- ======================================================================
+         2. 3D FLOWER TUNNEL ANIMATION SCREEN
+         ====================================================================== -->
+    <div id="tunnel-screen">
+        <canvas id="tunnel-canvas"></canvas>
+    </div>
+
+    <!-- ======================================================================
+         3. MAIN SURPRISE CONTENT
+         ====================================================================== -->
+    <main id="main-experience">
+        <!-- Main Love Message -->
+        <section class="hero-section">
+            <h2 class="cursive-heading" id="ui-hero-title">From me to you.</h2>
+            <p class="hero-subtitle" id="ui-hero-subtitle">With all my love, forever.</p>
+            <div class="scroll-hint">Scroll gently ↓</div>
+        </section>
+
+        <!-- Polaroid Memories Gallery -->
+        <section class="gallery-section">
+            <h3 class="section-label">Our Little Moments</h3>
+            <div class="polaroid-grid" id="polaroid-grid"></div>
+        </section>
+
+        <!-- Personal Love Letter -->
+        <section class="letter-section">
+            <div class="letter-paper reveal-on-scroll">
+                <div class="letter-body" id="ui-letter-body"></div>
+            </div>
+        </section>
+
+        <!-- Final Surprise Screen -->
+        <section class="final-section">
+            <div class="final-content reveal-on-scroll">
+                <h2 class="final-title" id="ui-final-title">I will always love you.</h2>
+                <p class="final-subtitle" id="ui-final-subtitle">Forever, your person.</p>
+                <div class="beating-heart">♥</div>
+                <div>
+                    <button class="replay-btn" id="replay-btn">Replay Flowers ✨</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         CUSTOMIZATION & INTERACTIVE ANIMATION SCRIPT
+         ====================================================================== -->
+    <script>
+        /* ====================================================================
+           EASY PERSONALIZATION CONFIG — EDIT YOUR DETAILS HERE!
+           ==================================================================== */
+        const GIFT_CONFIG = {
+            recipientName: "My Love",
+            senderName: "Your Person",
+
+            // Opening Screen
+            openingTitle: "For you, my love.",
+            openingSubtitle: "A little surprise, just for you.",
+
+            // Hero Message
+            heroTitle: "From me to you.",
+            heroSubtitle: "With all my love, forever.",
+
+            // Polaroid Photos (Replace 'url' with your own photo file paths or links)
+            photos: [
+                {
+                    url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+                    caption: "Where our story began ✨",
+                    rotation: "-3deg"
+                },
+                {
+                    url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
+                    caption: "My favorite smile 🌸",
+                    rotation: "2.5deg"
+                },
+                {
+                    url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80",
+                    caption: "Every laugh with you 💕",
+                    rotation: "-2deg"
+                },
+                {
+                    url: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80",
+                    caption: "Forever my safe place 🌷",
+                    rotation: "3deg"
+                }
+            ],
+
+            // Handwritten Love Letter
+            loveLetter: `To My Dearest,
+
+I am writing this little note just because you have been on my mind all day long, which is nothing new since you pretty much live there anyway.
+
+Every single time I think about your smile, my heart does a tiny happy dance. Thank you for all the warm hugs, the soft giggles we share, and the comfort of knowing you are mine.
+
+Being with you is the happiest thing that has ever happened to me. You are my favorite person, my safest space, and my sweetest dream come true. I love you more than all the stars in the night sky, and I cannot wait until the next time I get to hold you close.
+
+Forever and always yours,
+Your Love`,
+
+            // Final Screen
+            finalTitle: "I will always love you.",
+            finalSubtitle: "Forever, your person.",
+
+            // Optional Background Audio File (Leave "" to use built-in gentle ambient chime melody)
+            customAudioUrl: ""
+        };
+
+        /* ====================================================================
+           POPULATE DOM FROM CONFIG
+           ==================================================================== */
+        document.getElementById('ui-opening-title').textContent = GIFT_CONFIG.openingTitle;
+        document.getElementById('ui-opening-subtitle').textContent = GIFT_CONFIG.openingSubtitle;
+        document.getElementById('ui-hero-title').textContent = GIFT_CONFIG.heroTitle;
+        document.getElementById('ui-hero-subtitle').textContent = GIFT_CONFIG.heroSubtitle;
+        document.getElementById('ui-letter-body').textContent = GIFT_CONFIG.loveLetter;
+        document.getElementById('ui-final-title').textContent = GIFT_CONFIG.finalTitle;
+        document.getElementById('ui-final-subtitle').textContent = GIFT_CONFIG.finalSubtitle;
+
+        const polaroidGrid = document.getElementById('polaroid-grid');
+        GIFT_CONFIG.photos.forEach((photo, idx) => {
+            const card = document.createElement('div');
+            card.className = 'polaroid-card reveal-on-scroll';
+            card.style.setProperty('--rot', photo.rotation);
+            card.style.transitionDelay = `${idx * 0.15}s`;
+            card.innerHTML = `
+                <div class="polaroid-img-wrap">
+                    <img src="${photo.url}" alt="${photo.caption}" loading="lazy">
+                </div>
+                <div class="polaroid-caption">${photo.caption}</div>
+            `;
+            polaroidGrid.appendChild(card);
+        });
+
+        /* ====================================================================
+           SOFT AMBIENT PIANO/CHIME SYNTHESIZER (NO EXTERNAL MP3 REQUIRED)
+           ==================================================================== */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyTimer = null;
+        let customAudio = GIFT_CONFIG.customAudioUrl ? new Audio(GIFT_CONFIG.customAudioUrl) : null;
+        if (customAudio) customAudio.loop = true;
+
+        const musicBtn = document.getElementById('music-control');
+
+        function startAmbientMusic() {
+            if (isPlayingMusic) return;
+            isPlayingMusic = true;
+            musicBtn.classList.add('playing');
+
+            if (customAudio) {
+                customAudio.play().catch(() => {});
+                return;
+            }
+
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            // Romantic warm chord arpeggio frequencies (Fmaj7 -> Cmaj7 -> Am7 -> G6)
+            const notes = [349.23, 440.00, 523.25, 659.25, 523.25, 587.33, 493.88, 392.00];
+            let step = 0;
+
+            function playNote() {
+                if (!isPlayingMusic) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.35);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 2.3);
+
+                step++;
+                melodyTimer = setTimeout(playNote, 950);
+            }
+            playNote();
+        }
+
+        function stopAmbientMusic() {
+            isPlayingMusic = false;
+            musicBtn.classList.remove('playing');
+            if (customAudio) customAudio.pause();
+            if (melodyTimer) clearTimeout(melodyTimer);
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlayingMusic) stopAmbientMusic();
+            else startAmbientMusic();
+        });
+
+        /* ====================================================================
+           3D BLOOMING FLOWER TUNNEL ANIMATION (CANVAS)
+           ==================================================================== */
+        const tunnelScreen = document.getElementById('tunnel-screen');
+        const tunnelCanvas = document.getElementById('tunnel-canvas');
+        const tCtx = tunnelCanvas.getContext('2d');
+
+        // Vibrant watercolor flower palettes matching reference video
+        const FLOWER_PALETTES = [
+            { petals: '#ff6b8b', inner: '#ffd1dc', center: '#ffe066' }, // Pastel Pink
+            { petals: '#e63956', inner: '#ff8fa3', center: '#ffd166' }, // Soft Red
+            { petals: '#ff9f43', inner: '#ffeaa7', center: '#d35400' }, // Warm Orange
+            { petals: '#74b9ff', inner: '#dff9fb', center: '#feca57' }, // Sky Blue
+            { petals: '#a29bfe', inner: '#efebff', center: '#ffeaa7' }, // Lavender Purple
+            { petals: '#feca57', inner: '#fff6d6', center: '#e17055' }  // Sunny Yellow
+        ];
+
+        function drawWatercolorFlower(ctx, x, y, radius, palette, rotation, petalCount) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+
+            // Outer soft petals
+            for (let i = 0; i < petalCount; i++) {
+                ctx.save();
+                ctx.rotate((i * Math.PI * 2) / petalCount);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(
+                    -radius * 0.45, -radius * 0.45,
+                    -radius * 0.35, -radius * 1.05,
+                    0, -radius
+                );
+                ctx.bezierCurveTo(
+                    radius * 0.35, -radius * 1.05,
+                    radius * 0.45, -radius * 0.45,
+                    0, 0
+                );
+                ctx.fillStyle = palette.petals;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Inner layered petals
+            for (let i = 0; i < petalCount; i++) {
+                ctx.save();
+                ctx.rotate((i * Math.PI * 2) / petalCount + Math.PI / petalCount);
+                ctx.beginPath();
+                ctx.arc(0, -radius * 0.36, radius * 0.28, 0, Math.PI * 2);
+                ctx.fillStyle = palette.inner;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Flower stamen core
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 0.2, 0, Math.PI * 2);
+            ctx.fillStyle = palette.center;
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function launchFlowerTunnel(onComplete) {
+            tunnelCanvas.width = window.innerWidth;
+            tunnelCanvas.height = window.innerHeight;
+            tunnelScreen.style.display = 'block';
+            requestAnimationFrame(() => tunnelScreen.classList.add('active'));
+
+            const cx = tunnelCanvas.width / 2;
+            const cy = tunnelCanvas.height / 2;
+            const maxDim = Math.max(tunnelCanvas.width, tunnelCanvas.height);
+
+            // Create concentric 3D rings of flowers
+            const rings = [];
+            const totalRings = 16;
+            for (let r = 0; r < totalRings; r++) {
+                const flowerCount = 14 + (r % 3) * 2;
+                const ringFlowers = [];
+                for (let f = 0; f < flowerCount; f++) {
+                    ringFlowers.push({
+                        angleOffset: (f * Math.PI * 2) / flowerCount + (r * 0.22),
+                        palette: FLOWER_PALETTES[(r + f) % FLOWER_PALETTES.length],
+                        petalCount: 6 + (f % 3),
+                        spinSpeed: (r % 2 === 0 ? 1 : -1) * 0.006,
+                        sizeJitter: 0.85 + ((f * 7) % 5) * 0.08
+                    });
+                }
+                rings.push({
+                    z: 1.0 + r * 0.22, // Depth in 3D space
+                    flowers: ringFlowers
+                });
+            }
+
+            let startTime = null;
+            const duration = 4200; // 4.2 seconds immersive tunnel flight
+
+            function renderTunnel(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                tCtx.clearRect(0, 0, tunnelCanvas.width, tunnelCanvas.height);
+
+                // Sort back-to-front so nearer flowers overlap deeper ones
+                rings.sort((a, b) => b.z - a.z);
+
+                rings.forEach(ring => {
+                    // Move ring toward viewer
+                    ring.z -= 0.022;
+                    if (ring.z < 0.08 && progress < 0.72) {
+                        ring.z += totalRings * 0.22;
+                    }
+
+                    if (ring.z > 0.04) {
+                        const perspective = 1 / ring.z;
+                        const ringRadius = Math.min(cx, cy) * 0.42 * perspective;
+                        const flowerRadius = Math.max(12, 34 * perspective);
+
+                        // Fade smoothly at far horizon and as it passes camera
+                        let alpha = 1;
+                        if (ring.z > 3.2) alpha = Math.max(0, (4.2 - ring.z));
+                        if (ring.z < 0.22) alpha = Math.max(0, ring.z / 0.22);
+
+                        tCtx.globalAlpha = alpha * (progress > 0.82 ? (1 - progress) / 0.18 : 1);
+
+                        ring.flowers.forEach(fl => {
+                            fl.angleOffset += fl.spinSpeed;
+                            const fx = cx + Math.cos(fl.angleOffset) * ringRadius;
+                            const fy = cy + Math.sin(fl.angleOffset) * ringRadius;
+
+                            if (
+                                fx > -flowerRadius * 2 &&
+                                fx < tunnelCanvas.width + flowerRadius * 2 &&
+                                fy > -flowerRadius * 2 &&
+                                fy < tunnelCanvas.height + flowerRadius * 2
+                            ) {
+                                drawWatercolorFlower(
+                                    tCtx,
+                                    fx,
+                                    fy,
+                                    flowerRadius * fl.sizeJitter,
+                                    fl.palette,
+                                    fl.angleOffset,
+                                    fl.petalCount
+                                );
+                            }
+                        });
+                    }
+                });
+
+                tCtx.globalAlpha = 1;
+
+                if (progress < 1) {
+                    requestAnimationFrame(renderTunnel);
+                } else {
+                    tunnelScreen.classList.remove('active');
+                    setTimeout(() => {
+                        tunnelScreen.style.display = 'none';
+                        if (onComplete) onComplete();
+                    }, 700);
+                }
+            }
+
+            requestAnimationFrame(renderTunnel);
+        }
+
+        /* ====================================================================
+           GIFT BOX CLICK & REPLAY INTERACTIONS
+           ==================================================================== */
+        const giftBtn = document.getElementById('gift-box-btn');
+        const openingScreen = document.getElementById('opening-screen');
+        const mainExperience = document.getElementById('main-experience');
+        let giftOpened = false;
+
+        function handleOpenGift() {
+            if (giftOpened) return;
+            giftOpened = true;
+
+            giftBtn.classList.add('opening');
+            startAmbientMusic();
+            musicBtn.classList.add('visible');
+
+            setTimeout(() => {
+                openingScreen.classList.add('fade-out');
+                launchFlowerTunnel(() => {
+                    mainExperience.classList.add('visible');
+                    observeScrollElements();
+                });
+            }, 650);
+        }
+
+        giftBtn.addEventListener('click', handleOpenGift);
+        giftBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') handleOpenGift();
+        });
+
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            launchFlowerTunnel(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        /* ====================================================================
+           SCROLL REVEAL FOR POLAROIDS, LETTER & FINAL MESSAGE
+           ==================================================================== */
+        function observeScrollElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        }
+
+        /* ====================================================================
+           GENTLE FLOATING PINK PETALS BACKGROUND
+           ==================================================================== */
+        const pCanvas = document.getElementById('petals-canvas');
+        const pCtx = pCanvas.getContext('2d');
+        let petals = [];
+
+        function resizePetals() {
+            pCanvas.width = window.innerWidth;
+            pCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizePetals);
+        resizePetals();
+
+        const petalColors = [
+            'rgba(255, 182, 193, 0.45)',
+            'rgba(255, 154, 172, 0.35)',
+            'rgba(248, 200, 212, 0.5)',
+            'rgba(255, 218, 224, 0.55)'
+        ];
+
+        for (let i = 0; i < 32; i++) {
+            petals.push({
+                x: Math.random() * pCanvas.width,
+                y: Math.random() * pCanvas.height,
+                size: Math.random() * 7 + 5,
+                speedY: Math.random() * 0.7 + 0.35,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.02,
+                color: petalColors[i % petalColors.length]
+            });
+        }
+
+        function animatePetals() {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            petals.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.35;
+                p.angle += p.spin;
+
+                if (p.y > pCanvas.height + 20) {
+                    p.y = -20;
+                    p.x = Math.random() * pCanvas.width;
+                }
+
+                pCtx.save();
+                pCtx.translate(p.x, p.y);
+                pCtx.rotate(p.angle);
+                pCtx.fillStyle = p.color;
+                pCtx.beginPath();
+                pCtx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+                pCtx.fill();
+                pCtx.restore();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+    </script>
+</body>
+</html>
